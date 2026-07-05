@@ -1,0 +1,222 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Rock Paper Scissors Game</title>
+  </head>
+  <style>
+    body {
+      background-color: black;
+      color: Red;
+    }
+    .h1 {
+      text-align: center;
+    }
+
+    <style>
+  body {
+    background: linear-gradient(135deg, #111, #2b0000);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  .game-container {
+    background-color: #1c1c1c;
+    width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px red;
+  }
+
+  h1 {
+    color: #ff4444;
+  }
+
+  .game-button {
+    font-size: 45px;
+    width: 90px;
+    height: 90px;
+    margin: 10px;
+    border-radius: 50%;
+    border: 2px solid red;
+    background-color: black;
+    cursor: pointer;
+  }
+
+  .game-button:hover {
+    transform: scale(1.1);
+    background-color: #330000;
+  }
+
+  #result {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+
+  #score {
+    font-size: 18px;
+    color: #ffaaaa;
+  }
+
+  input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+  }
+
+  button {
+    padding: 10px 15px;
+    margin: 5px;
+  }
+</style>
+  </style>
+  <body>
+
+    <input id="nameInput" type="text" placeholder="Enter your name">
+<button onclick="saveName()">Save Name</button>
+
+   <div class="game-container">
+  <h1>Rock Paper Scissors</h1>
+
+  <input id="nameInput" type="text" placeholder="Enter your name">
+  <button onclick="saveName()">Save Name</button>
+
+  <hr>
+
+  <button class="game-button" onclick="playGame('rock')">🪨</button>
+  <button class="game-button" onclick="playGame('paper')">📄</button>
+  <button class="game-button" onclick="playGame('scissors')">✂️</button>
+
+  <p id="result"></p>
+  <p id="score"></p>
+  <p id="playerName"></p>
+</div>
+
+      <p id="result"></p>
+      <p id="score"></p>
+      <p id="playerName"></p>
+
+    <script>
+
+      function saveName() {
+        const playerName = document.getElementById('nameInput').value;
+
+        document.getElementById('playerName').textContent =
+  `Welcome, ${playerName}!`;
+}
+      /*
+what happens when you click a button?
+
+      1. The player chooses a move.
+      2. The computer chooses a move.
+      3. The winner is determined.
+      4. The result is displayed.
+
+    Those four steps happen every single time you click rock, paper, or scissors.
+
+    So instead of writing all of that code three different times, you put it into one function:
+
+
+   Put all four steps into  
+   the fucntion playGame(playerMove) 
+
+      */
+
+      let result = '';
+
+      let score = JSON.parse(localStorage.getItem('score')) || {
+  wins: 0,
+  losses: 0,
+  ties: 0
+};
+      
+      /*
+        result is stored outside of the function so that it can be used anywhere in the script
+      */
+
+      function computerPickNumber()
+      
+      /* 
+
+      This function has one job:
+      Randomly choose 'rock', 'paper', and 'scissors' and returns it. 
+
+
+      whenever computerPickNumber() is called, this happens.
+
+
+
+      1. It jumps to computerPickNumber() function.
+      2. It runs every line inside that function
+      3. It reaches the return statement. 
+      4. It gives the returned value back to the place where you called it.
+
+      */
+     { const randomNumber = Math.random();
+
+     if (randomNumber < 1/3) {
+      return 'rock';
+    } else if(randomNumber < 2/3) {
+      return 'paper';
+    } else {
+      return 'scissors';
+    }  
+  }
+  
+
+      
+        /*
+
+        the importance of this function is to take a random number and turn it into 'rock', 'paper', or 'scissors'
+
+        */
+      
+
+        // playGame() starts the game
+        // computerMove is created
+        // result stores the result of the game
+      
+
+      function playGame(playerMove) {
+        const computerMove = computerPickNumber();
+
+       if(computerMove === playerMove) {
+          result = 'Tie!';
+        } else if (computerMove === 'rock' && playerMove === 'paper') {
+          result = 'Congrats, you are a winner!';
+        } else if (computerMove === 'rock' && playerMove === 'scissors') {
+          result = 'Computer wins';
+        } else if (computerMove === 'paper' && playerMove === 'rock'){
+          result = 'Computer wins'
+        } else if (computerMove === 'paper' && playerMove === 'scissors'){
+          result = 'Congrats, you are a winner!';
+        } else if(computerMove === 'scissors' && playerMove === 'paper'){
+          result = 'Computer wins';
+        } else if (computerMove === 'scissors' && playerMove === 'rock'){
+          result = 'Congrats, you are a winner!';
+        }
+        console.log(result);
+        document.getElementById('result').textContent = result;
+
+        if (result === 'Congrats, you are a winner!') {
+  score.wins++;
+} else if (result === 'Computer wins') {
+  score.losses++;
+} else if (result === 'Tie!') {
+  score.ties++;
+}
+
+localStorage.setItem('score', JSON.stringify(score));
+
+document.getElementById('score').textContent =
+  `Wins: ${score.wins} | Losses: ${score.losses} | Ties: ${score.ties}`;
+}
+
+</script>
+</body>
+</html>
+
+        
+    
